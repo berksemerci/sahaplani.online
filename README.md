@@ -1,101 +1,53 @@
 # Saha Planı
 
-**Saha Planı**, halı saha ve amatör futbol takımlarının maç öncesi yerleşimlerini, savunma eşleşmelerini ve hücum koşularını görsel olarak planlamasını sağlayan mobil uyumlu bir taktik tahtasıdır.
+Saha Planı is a mobile-friendly football tactics board for recreational and amateur teams. Set up lineups for 7v7 through 11v11, draw your match plan, and share it with your team. The board runs in the browser without an account or installation.
 
-7v7, 8v8, 9v9, 10v10 ve 11v11 kadrolar desteklenir. Uygulama kurulum veya üyelik gerektirmeden doğrudan tarayıcıda çalışır.
+[Open the tactics board](https://sahaplanionline.vercel.app/)
 
-## Neler yapılabilir?
+## Features
 
-- Oyuncu adı, forma numarası ve mevki bilgilerini düzenleme
-- Kaleci, Defans, Ortasaha ve Forvet mevkileri
-- Sınırsız yedek oyuncu ekleme
-- Oyuncuları sahada sürükleyip bırakarak serbestçe konumlandırma
-- Sahadaki oyuncuya dokunarak yedekle hızlı değişiklik yapma
-- Oyuncu değişikliğinde saha konumunu ve savunma eşleşmesini koruma
-- Kadro büyüklüğüne uygun hazır dizilişler kullanma
-- Adam adama savunma eşleşmeleri oluşturma
-- Alan savunması bölgeleri çizme
-- Koşu ve pas yönlerini oklarla gösterme
-- Kendi takımının forma rengini seçme
-- Rakip forma rengini otomatik olarak karşıt renkte belirleme
-- Rakip oyuncuların görünürlüğünü ayarlama
-- Rakip oyuncuları ve eşleştirme araçlarını tamamen açıp kapatma
-- Birbiriyle kesişmeyen alan savunması bölgeleri oluşturma
-- Serbest çizim aracıyla özel hareket ve taktik işaretleri ekleme
-- Araç çubuğu veya `Ctrl+Z` / `Ctrl+Y` ile geri alma ve yineleme
-- Aynı takımda tekrarlanan forma numaralarını engelleme
-- Maç planına taktik notları ekleme
-- Tüm tahtayı ve notları PNG görseli olarak paylaşma
-- Taktiği JSON dosyası olarak yedekleme ve geri yükleme
-- Değişiklikleri tarayıcıda otomatik saklama
+- **Lineups and formations** — Choose a formation preset for 7v7, 8v8, 9v9, 10v10, or 11v11, then drag players into position. Edit names, shirt numbers, and positions, and add substitutes as needed.
+- **Quick substitutions** — Tap a player marker and choose a substitute. The incoming player inherits the outgoing player's pitch position and defensive assignment.
+- **Tactical drawing** — Draw arrows for runs and passes, sketch freehand, assign player-to-player marking, and draw non-overlapping zones for zonal defending. Undo and redo changes from the toolbar or with `Ctrl+Z` and `Ctrl+Y`.
+- **Opponent setup** — Choose your kit color, use an automatically contrasting opponent color, and adjust opponent opacity or hide the opposing team.
+- **Notes and sharing** — Add match notes and use the share button to export the board and notes as a PNG. Supported browsers can share the file directly. Otherwise, the board downloads it.
 
-## Kullanım
+## Plan a match
 
-1. Sol üstteki kadro seçicisinden maç formatını belirleyin.
-2. **Bizim takım** ve **Rakip** sekmelerinden oyuncuları düzenleyin.
-3. Oyuncuları saha üzerinde sürükleyerek istediğiniz yerleşimi oluşturun.
-4. Hızlı oyuncu değişikliği için sahadaki oyuncuya kısa dokunup yerine girecek yedeği seçin.
-5. **Ok**, **Alan** ve **Eşleştir** araçlarıyla taktik detaylarını ekleyin.
-6. Taktik notlarını sağ paneldeki alana yazın.
-7. **Görseli paylaş** ile bütün planı tek PNG dosyası hâline getirin.
+The app interface is in Turkish.
 
-İlk ziyarette açılan kısa kullanım rehberi, **Yardım** düğmesiyle tekrar görüntülenebilir.
+1. Select a match format and formation. Use **Bizim takım** (Your team) and **Rakip** (Opponent) to edit the lineups.
+2. Drag players into position. Use **Ok** (Arrow), **Alan** (Zone), **Eşleştir** (Mark), or **Serbest** (Freehand) to illustrate the plan.
+3. Add tactical notes and select **Görseli paylaş** (Share image) to export your plan. Select **Yardım** (Help) to reopen the guided tour.
 
-## Ayarlar ve yedekleme
+### Autosave and backups
 
-**Ayarlar** bölümünden:
+The board saves your changes in the current browser using `localStorage`. Open **Ayarlar** (Settings) to export or restore a JSON backup, or to reset the board. A backup includes the players, kit colors, pitch positions, tactical drawings, marking assignments, and notes. Use it to move a plan to another browser or device.
 
-- Rakip oyuncuların saydamlığı değiştirilebilir.
-- Mevcut taktik `.json` dosyası olarak yedeklenebilir.
-- Daha önce alınan bir taktik yedeği geri yüklenebilir.
-- Tahta tamamen sıfırlanabilir.
+## Local development
 
-Yedek dosyası; oyuncuları, forma renklerini, saha yerleşimini, çizimleri, eşleşmeleri ve taktik notlarını birlikte içerir.
-
-## Teknik yapı
-
-Proje bağımlılık veya derleme süreci gerektirmeyen statik bir web uygulamasıdır.
-
-```text
-index.html       Uygulama arayüzü
-app.js           Taktik tahtası ve veri yönetimi
-styles.css       Ana görünüm ve saha tasarımı
-kits.css         Forma renk seçimi
-settings.css     Ayarlar penceresi
-tour.css         İlk kullanım rehberi
-assets/          Logo ve görsel varlıklar
-vercel.json      Vercel yayın ayarları
-```
-
-Oyuncu ve taktik verileri varsayılan olarak tarayıcının `localStorage` alanında tutulur. Harici bir veritabanına gönderilmez.
-
-## Yerel çalıştırma
-
-Projeyi klonladıktan sonra kök dizini herhangi bir statik dosya sunucusuyla açabilirsiniz:
+The app uses HTML, CSS, and vanilla JavaScript. It has no build step or backend. With Node.js and npm installed, serve the repository locally:
 
 ```bash
+git clone https://github.com/berksemerci/sahaplani.online.git
+cd sahaplani.online
 npx serve .
 ```
 
-Ardından terminalde gösterilen yerel adresi tarayıcıda açın.
+Open the local URL printed in the terminal.
 
-## Vercel ile yayınlama
+| File | Purpose |
+| --- | --- |
+| [`index.html`](index.html) | Board layout and interface |
+| [`app.js`](app.js) | Board interactions, persistence, and exports |
+| [`styles.css`](styles.css) | Base styles and pitch layout |
+| [`responsive.css`](responsive.css) | Responsive layout |
+| [`vercel.json`](vercel.json) | Vercel routing and response headers |
 
-1. GitHub deposunu Vercel projesine bağlayın.
-2. Framework Preset değerini **Other** olarak bırakın.
-3. Build Command alanını boş bırakın.
-4. Output Directory alanını `.` olarak ayarlayın veya boş bırakın.
-5. Production Branch olarak `main` dalını kullanın.
-6. Vercel projesinin Domains bölümünden `sahaplani.online` alan adını ekleyin.
+## Deployment
 
-`main` dalına gönderilen her güncelleme Vercel tarafından otomatik olarak yeniden yayımlanır.
+On Vercel, import the repository, select **Other** as the framework preset, and serve the repository root with no build command. Set the production branch to `main`.
 
-## Alan adı
+## License
 
-**Planlanan canlı adres:** [sahaplani.online](https://sahaplani.online)
-
-Alan adının DNS kayıtları, Vercel projesinin **Domains** ekranında gösterilen güncel değerlere göre yapılandırılmalıdır.
-
-## Lisans
-
-Bu proje özel kullanım için geliştirilmiştir. İzinsiz kopyalama, yeniden dağıtma veya ticari kullanım hakkı vermez.
+This project was developed for private use. Copying, redistribution, and commercial use require permission.
